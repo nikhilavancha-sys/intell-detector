@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-darkBg text-white font-sans;
+  margin: 0;
+  padding: 0;
+}
+
+.glass-card {
+  @apply bg-darkCard/80 backdrop-blur-md border border-gray-700/50 shadow-xl rounded-2xl;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a; 
+}
+::-webkit-scrollbar-thumb {
+  background: #334155; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569; 
+}
+
+/* Highlight Classes for Text Viewers */
+.highlight-exact {
+  @apply bg-accentMatch/30 text-accentMatch font-semibold border-b border-accentMatch rounded-sm px-1 transition-colors duration-300;
+}
+.highlight-synonym {
+  @apply bg-accentSynonym/30 text-accentSynonym font-semibold border-b border-accentSynonym rounded-sm px-1 transition-colors duration-300;
+}
+.highlight-semantic {
+  @apply bg-accentSemantic/30 text-accentSemantic font-semibold border-b border-accentSemantic rounded-sm px-1 transition-colors duration-300;
+}
+.highlight-ai {
+  @apply bg-accentAI/30 text-accentAI font-semibold border-b border-accentAI rounded-sm px-1 transition-colors duration-300;
+}
