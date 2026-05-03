@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Compare from './pages/Compare';
 import Reports from './pages/Reports';
+import Results from './pages/Results';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/compare" element={<Compare />} />
               <Route path="/reports" element={<Reports />} />
+              <Route path="/results" element={<Results />} />
             </Routes>
           </div>
         </main>
