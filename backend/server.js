@@ -2,8 +2,11 @@ import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
+import multer from "multer";
 
 dotenv.config();
+
+const upload = multer({ dest: "uploads/" });
 
 const app = express();
 
@@ -30,6 +33,25 @@ await connectDB();
 // Routes
 app.get("/", (req, res) => {
   res.send("🚀 API is running...");
+});
+
+app.post("/api/analyze", upload.fields([{ name: "file1", maxCount: 1 }, { name: "file2", maxCount: 1 }]), (req, res) => {
+  // Mock response for frontend development
+  const file1 = req.files && req.files['file1'] ? req.files['file1'][0] : null;
+  const file2 = req.files && req.files['file2'] ? req.files['file2'][0] : null;
+  
+  if (!file1 || !file2) {
+    return res.status(400).json({ error: "Please upload exactly two documents." });
+  }
+
+  // Simulate processing time
+  setTimeout(() => {
+    res.json({
+      similarityScore: Math.floor(Math.random() * 100),
+      matches: ["Sample match 1", "Sample match 2"],
+      message: "Analysis completed successfully"
+    });
+  }, 2000);
 });
 
 // Global Error Handler (IMPORTANT for production)

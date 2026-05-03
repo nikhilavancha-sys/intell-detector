@@ -1,8 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-darkBg: #0f172a;
+  --color-darkCard: #1e293b;
+  --color-primary: #6366f1;
+  --color-secondary: #8b5cf6;
+  --color-accentMatch: #10b981;
+  --color-accentSynonym: #f59e0b;
+  --color-accentSemantic: #3b82f6;
+  --color-accentAI: #ef4444;
+  --font-sans: 'Inter', sans-serif;
+}
 
 body {
   @apply bg-darkBg text-white font-sans;
@@ -28,18 +38,4 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #475569; 
-}
-
-/* Highlight Classes for Text Viewers */
-.highlight-exact {
-  @apply bg-accentMatch/30 text-accentMatch font-semibold border-b border-accentMatch rounded-sm px-1 transition-colors duration-300;
-}
-.highlight-synonym {
-  @apply bg-accentSynonym/30 text-accentSynonym font-semibold border-b border-accentSynonym rounded-sm px-1 transition-colors duration-300;
-}
-.highlight-semantic {
-  @apply bg-accentSemantic/30 text-accentSemantic font-semibold border-b border-accentSemantic rounded-sm px-1 transition-colors duration-300;
-}
-.highlight-ai {
-  @apply bg-accentAI/30 text-accentAI font-semibold border-b border-accentAI rounded-sm px-1 transition-colors duration-300;
 }
