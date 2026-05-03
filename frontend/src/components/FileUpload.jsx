@@ -1,6 +1,13 @@
 import React, { useCallback, useState } from 'react';
 import { UploadCloud, File as FileIcon, X } from 'lucide-react';
 
+const formatFileSize = (bytes) => {
+  if (bytes === 0) return '0 Bytes';
+  if (bytes < 1024) return bytes + ' Bytes';
+  if (bytes < 1048576) return (bytes / 1024).toFixed(2) + ' KB';
+  return (bytes / 1048576).toFixed(2) + ' MB';
+};
+
 const FileUpload = ({ file, setFile, id, label }) => {
   const [isDragging, setIsDragging] = useState(false);
 
@@ -74,7 +81,7 @@ const FileUpload = ({ file, setFile, id, label }) => {
             <div className="flex flex-col truncate">
               <span className="text-sm font-medium text-white truncate">{file.name}</span>
               <span className="text-xs text-gray-400">
-                {(file.size / 1024 / 1024).toFixed(2)} MB
+                {formatFileSize(file.size)}
               </span>
             </div>
           </div>

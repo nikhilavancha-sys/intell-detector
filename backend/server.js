@@ -6,7 +6,7 @@ import multer from "multer";
 
 dotenv.config();
 
-const upload = multer({ dest: "uploads/" });
+const upload = multer({ storage: multer.memoryStorage() });
 
 const app = express();
 
