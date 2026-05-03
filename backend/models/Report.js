@@ -22,6 +22,7 @@ const reportSchema = new mongoose.Schema({
   similarityScores: {
     exactMatchPercentage: Number,
     semanticMatchPercentage: Number,
+    frequencySimilarityPercentage: Number,
     overallSimilarityPercentage: Number
   },
   aiScores: {

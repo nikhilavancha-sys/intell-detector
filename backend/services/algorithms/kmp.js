@@ -87,17 +87,18 @@ function kmpMatch(text, pattern) {
  * A utility to find overlapping exact n-gram phrases between two texts.
  * To highlight exact matched phrases (length >= minGramLength).
  */
-function findExactMatches(textA, textB, minGramLength = 5) {
+function findExactMatches(textA, textB) {
   const wordsA = textA.split(/\s+/);
+  let wordsB = textB.split(/\s+/);
+  
+  // Dynamically adjust n-gram size. For very short documents, match individual words (1-gram).
+  // For larger documents, look for at least 3-word phrases to avoid noise.
+  const minGramLength = wordsB.length < 20 ? 1 : 3;
+
   const matchesA = [];
   const matchesB = [];
   
   // A simplistic sliding window approach for phrases
-  // In a real huge document scenario, suffix trees or inverted indices are better,
-  // but for DAA project, we demonstrate KMP.
-  
-  // We'll slide over textB in chunks of `minGramLength` words and search in textA
-  let wordsB = textB.split(/\s+/);
   
   // Since finding all overlaps perfectly is complex, we'll extract phrases from B 
   // and use KMP to find them in A.

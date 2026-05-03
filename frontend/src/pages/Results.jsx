@@ -3,7 +3,7 @@ import { useLocation, Navigate, Link } from 'react-router-dom';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { ArrowLeft, Download, ShieldAlert, CheckCircle, BrainCircuit } from 'lucide-react';
 
-const COLORS = ['#10b981', '#f59e0b', '#3b82f6']; // Exact, Semantic, Other
+const COLORS = ['#10b981', '#f59e0b', '#8b5cf6', '#3b82f6']; // Exact, Semantic, Lexical, Other
 
 const HighlightedText = ({ text, matches, aiScore }) => {
   if (!text) return null;
@@ -78,7 +78,8 @@ const Results = () => {
   const pieData = [
     { name: 'Exact Matches', value: similarityScores.exactMatchPercentage },
     { name: 'Semantic Matches', value: similarityScores.semanticMatchPercentage },
-    { name: 'Unique Content', value: Math.max(0, 100 - similarityScores.exactMatchPercentage - similarityScores.semanticMatchPercentage) }
+    { name: 'Lexical Frequency', value: similarityScores.frequencySimilarityPercentage || 0 },
+    { name: 'Unique Content', value: Math.max(0, 100 - similarityScores.exactMatchPercentage - similarityScores.semanticMatchPercentage - (similarityScores.frequencySimilarityPercentage || 0)) }
   ];
 
   const aiData = [
@@ -173,6 +174,7 @@ const Results = () => {
             <div className="flex flex-wrap justify-center gap-4 mt-2 text-xs text-gray-400">
               <div className="flex items-center space-x-1"><div className="w-3 h-3 rounded-full bg-accentMatch"></div><span>Exact</span></div>
               <div className="flex items-center space-x-1"><div className="w-3 h-3 rounded-full bg-accentSemantic"></div><span>Semantic</span></div>
+              <div className="flex items-center space-x-1"><div className="w-3 h-3 rounded-full" style={{backgroundColor: '#8b5cf6'}}></div><span>Lexical</span></div>
               <div className="flex items-center space-x-1"><div className="w-3 h-3 rounded-full bg-gray-600"></div><span>Unique</span></div>
             </div>
           </div>

@@ -8,6 +8,7 @@ const { extractText } = require('../services/textExtractor');
 const { findExactMatches } = require('../services/algorithms/kmp');
 const { calculateLCSSimilarity } = require('../services/algorithms/lcs');
 const { findSemanticMatches } = require('../services/algorithms/semantic');
+const { calculateFrequencySimilarity } = require('../services/algorithms/frequency');
 const { analyzeAIContent } = require('../services/aiDetector');
 const { generatePDFReport } = require('../services/reportGenerator');
 const Report = require('../models/Report');
@@ -46,6 +47,9 @@ router.post('/', upload.fields([{ name: 'documentA', maxCount: 1 }, { name: 'doc
     // 4. Semantic & Synonym Matching (TF-IDF + Cosine + WordNet)
     const semanticMatchResults = await findSemanticMatches(textA, textB);
 
+    // 4b. Frequency Map Lexical Overlap
+    const frequencySimilarity = calculateFrequencySimilarity(textA, textB);
+
     // 5. AI Content Detection
     const aiResultA = analyzeAIContent(textA);
     const aiResultB = analyzeAIContent(textB);
@@ -58,7 +62,8 @@ router.post('/', upload.fields([{ name: 'documentA', maxCount: 1 }, { name: 'doc
     const exactMatchedLengthA = exactMatchResults.matchesA.reduce((sum, m) => sum + (m.endIndex - m.startIndex + 1), 0);
     const exactMatchPercentage = Math.min((exactMatchedLengthA / textA.length) * 100, 100);
 
-    const overallSimilarityPercentage = (exactMatchPercentage * 0.6) + (semanticMatchResults.semanticPercentage * 0.3) + (lcsSimilarity * 0.1);
+    // Adjusted weights to include Frequency Maps
+    const overallSimilarityPercentage = (exactMatchPercentage * 0.35) + (semanticMatchResults.semanticPercentage * 0.30) + (lcsSimilarity * 0.20) + (frequencySimilarity * 0.15);
 
     // 6. Generate PDF Report
     const reportData = {
@@ -67,6 +72,7 @@ router.post('/', upload.fields([{ name: 'documentA', maxCount: 1 }, { name: 'doc
       similarityScores: {
         exactMatchPercentage: Number(exactMatchPercentage.toFixed(2)),
         semanticMatchPercentage: Number(semanticMatchResults.semanticPercentage.toFixed(2)),
+        frequencySimilarityPercentage: Number(frequencySimilarity.toFixed(2)),
         overallSimilarityPercentage: Number(overallSimilarityPercentage.toFixed(2))
       },
       aiScores: {

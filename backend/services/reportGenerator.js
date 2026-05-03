@@ -36,6 +36,7 @@ function generatePDFReport(data, outputPath) {
       doc.text(`Overall Similarity Score: ${data.similarityScores.overallSimilarityPercentage}%`, { stroke: true });
       doc.text(`Exact Match Percentage: ${data.similarityScores.exactMatchPercentage}%`);
       doc.text(`Semantic Match Percentage: ${data.similarityScores.semanticMatchPercentage}%`);
+      doc.text(`Lexical Frequency Match: ${data.similarityScores.frequencySimilarityPercentage || 0}%`);
       doc.moveDown(2);
 
       // AI Content Detection

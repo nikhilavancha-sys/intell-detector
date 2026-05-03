@@ -106,9 +106,9 @@ async function findSemanticMatches(textA, textB) {
         });
       } else {
         // Synonym check for individual words if sentence isn't highly similar
-        // This is computationally heavy, so we only do it on a limited subset or specific long words
-        const filteredA = termsA.filter(t => t.length > 4);
-        const filteredB = termsB.filter(t => t.length > 4);
+        // We include words of length >= 3 to catch short nouns like "Cat", "Fox", "Dog"
+        const filteredA = termsA.filter(t => t.length >= 3);
+        const filteredB = termsB.filter(t => t.length >= 3);
 
         for (let wA of filteredA) {
           if (filteredB.includes(wA)) continue; // exact match
